@@ -1,0 +1,12 @@
+{% include 'delivery:image' with {
+  media: {
+    src: banner_image_url,
+    alt: node.label,
+    width: banner_image_width,
+    height: banner_image_height,
+  },
+  link_url: banner_link|trim,
+  target: 'blank',
+  width: 'w-100',
+  align: 'mx-auto',
+} only %}

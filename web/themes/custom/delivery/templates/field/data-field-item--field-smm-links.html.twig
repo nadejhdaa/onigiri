@@ -1,0 +1,10 @@
+{% set svg_url = item.icon['#url'].toString() %}
+{% set content = source(svg_url) %}
+
+{% set attributes = create_attribute({ 'aria-label': item.title['#context'].value }).addClass('delivery__smm-link') %}
+{% set url = item.link['#context'].value  %}
+{% embed 'delivery:link' with { url: url, link_utility_classes: ['text-decoration-none'], attributes: attributes } %}
+  {% block content %}
+    {{ content|raw }}
+  {% endblock %}
+{% endembed %}

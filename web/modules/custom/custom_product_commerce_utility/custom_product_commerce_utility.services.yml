@@ -1,0 +1,21 @@
+services:
+  custom_product_commerce_utility.product_service:
+    class: Drupal\custom_product_commerce_utility\ProductService
+    arguments: ['@entity_type.manager']
+
+  custom_product_commerce_utility.product_variation_service:
+    class: Drupal\custom_product_commerce_utility\ProductVariationService
+    arguments: ['@entity_type.manager']
+
+  custom_product_commerce_utility.cart_service:
+    class: Drupal\custom_product_commerce_utility\CartService
+    arguments: [
+      '@commerce_cart.cart_provider', 
+      '@commerce_store.current_store', 
+      '@commerce_price.currency_formatter',
+      '@entity_type.manager',
+      '@commerce_order.chain_order_type_resolver',
+      '@commerce_cart.cart_manager',
+      '@current_user',
+      '@commerce_price.chain_price_resolver',
+    ]

@@ -1,0 +1,12 @@
+splide:
+  remote: https://github.com/Splidejs/splide
+  version: 4.x
+  license:
+    name: MIT
+    url: https://github.com/Splidejs/splide/blob/master/LICENSE
+    gpl-compatible: true
+  js:
+    /libraries/splide/dist/js/splide.min.js: { weight: -3, minified: true }
+  css:
+    base:
+      /libraries/splide/dist/css/splide-core.min.css: {}

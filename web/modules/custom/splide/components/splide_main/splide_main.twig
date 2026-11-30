@@ -1,0 +1,19 @@
+{% set base = { } %}
+{% set variant = {class: ['btn-primary'], disabled: true} %}
+
+{% set merged = base|html_attr_merge(data) %}
+
+{% set data_splide = data|html_attr_type('cst') %}
+<div {{ attributes.addClass(extra_classes).addClass('splide', 'splide-main').setAttribute('data-slider-id', id) }} {{ html_attr({ 'data-splide': merged }) }}>
+  {% block items %}
+    <div class="splide__track">
+      <div class="splide__list">
+        {% for slider_item in slider_items %}
+          <div class="splide__slide">
+            {{- item.content -}}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endblock %}
+</div>

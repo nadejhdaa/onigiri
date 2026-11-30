@@ -1,0 +1,26 @@
+/*!****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[1].use[3]!./components/molecules/form-element/form-element.scss ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************/
+:root{
+  --brand-forest:#1B2413;
+  --brand-olive:#29331D;
+  --brand-cream:#fdf2e8;
+  --brand-sand:#f9e7d4;
+  --brand-terracotta:#D86228;
+  --brand-gold:#7B702E;
+  --brand-muted:#B7A58E;
+  --brand-black:#0D0F04;
+}
+
+.form-item label{
+  font-size:14px;
+  font-weight:600;
+}
+
+.form-item .form-select{
+  background-color:#f9e7d4;
+}
+
+.form-item .form-control{
+  background-color:#f9e7d4;
+}

@@ -1,0 +1,72 @@
+{#
+/**
+ * @file
+ * delivery Starter Kit implementation for the Page Footer component.
+ */
+#}
+
+{# AI guidance:
+ # - Do not alter property descriptions or existing logic unless new
+ #   properties are added.
+ # - Keep the structure: 1) variables, 2) logical variable manipulations,
+ #   3) print the HTML.
+ # - Always handle classes as arrays with `merge` (never string
+ #   concatenation) to avoid duplicate classes and data type conflicts.
+ #}
+
+{# Variables: footer regions and their optional container classes. #}
+{% set has_footer_top = page.footer_top %}
+{% set has_footer_bottom = page.footer_bottom %}
+
+{# Logic: static structural class lists as arrays. #}
+{% set footer_classes = ['footer', 'w-100', 'mt-auto', 'py-3'] %}
+{% set footer_top_classes = ['w-100', 'footer-top', 'mt-5'] %}
+{% set footer_bottom_classes = ['w-100', 'footer-bottom', 'mb-5'] %}
+{% set row_classes = ['row'] %}
+{% set col_classes = ['col-12'] %}
+{% set flex_classes = ['d-flex', 'align-content-stretch', 'flex-wrap'] %}
+
+<footer class="delivery__footer pt-4">
+  <section class="container d-flex align-items-center justify-content-between">
+    <div class="row">
+      <div class="col-lg-10 flex-column gap-5 d-flex">
+        {% if page.footer_first %}
+        	{{ page.footer_first }}
+        {% endif %}
+
+        {% if page.footer_third %}
+      	  {{ page.footer_third }}
+        {% endif %}
+      </div>
+
+      <div class="col-lg-2 text-end pt-3 d-flex flex-column gap-3">
+        {% if page.footer_second %}
+        	{{ page.footer_second }}
+        {% endif %}
+
+        {% if page.footer_fourth %}
+      	  {{ page.footer_fourth }}
+        {% endif %}
+      </div>
+    </div>
+  </section>
+ 
+
+  <section class="container d-flex align-items-center justify-content-between fs-6 delivery__footer__bottom pt-5">
+    <div class="row">
+      <div class="col-lg-10">
+        {% if page.bottom_first %}
+          {{ page.bottom_first }}
+        {% endif %}
+      </div>
+
+      <div class="col-lg-2 text-end">
+        {% if page.bottom_second %}
+          {{ page.bottom_second }}
+        {% endif %}
+      </div>
+    </div>
+
+    
+  </section>
+</footer>

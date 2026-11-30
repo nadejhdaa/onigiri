@@ -1,0 +1,45 @@
+.ui-dialog {
+  & .ui-dialog-titlebar {
+    background-color: red !important;
+    overflow: visible;
+    overflow-x: unset!important;
+    overflow-y: unset !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+
+    & .ui-dialog-titlebar-close {
+      background: #fff !important;
+      top: 34px;
+      right: -160px !important;
+      z-index: 999;
+      width: 50px !important;
+      height: 50px !important;
+      border-radius: 50%;
+      overflow: hidden;
+      opacity: 1;
+      
+
+      &:focus {
+        border: none !important;
+        outline: none;
+      }
+
+      & .ui-icon.ui-icon-closethick {
+        mask-image: initial;
+        transform: none !important;
+        background-image: url("data:image/svg+xml,%3C%3Fxml version='1.0' %3F%3E%3Csvg data-name='Layer 2' id='bcc87848-35d3-4b8c-bef5-f50bbd1dee72' viewBox='0 0 38 38' xmlns='http://www.w3.org/2000/svg'%3E%3Crect height='2.5' rx='1.25' transform='translate(19 45.87) rotate(-135)' width='15.435' x='11.282' y='17.75'/%3E%3Crect height='2.5' rx='1.25' transform='translate(-7.87 19) rotate(-45)' width='15.435' x='11.282' y='17.75'/%3E%3C/svg%3E") !important;
+      }
+    }
+  }
+
+  & .ui-widget-content {
+    &.ui-dialog-content {
+      overflow: unset !important; 
+    }
+  }
+}
+
+.ui-widget-overlay {
+  background-color: #000000 !important; /* Черный цвет */
+  opacity: 0.6 !important;             /* Прозрачность 60% */
+}

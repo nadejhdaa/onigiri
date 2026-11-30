@@ -1,0 +1,31 @@
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../webfonts/GolosText-Regular.ttf") format("ttf");
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: bold;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../webfonts/GolosText-Bold.ttf") format("ttf");
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: semibold;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../webfonts/GolosText-SemiBold.ttf") format("ttf");
+}
+
+@font-face {
+  font-family: 'Golos Text';
+  font-style: medium;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../webfonts/GolosText-Medium.ttf") format("ttf");
+}

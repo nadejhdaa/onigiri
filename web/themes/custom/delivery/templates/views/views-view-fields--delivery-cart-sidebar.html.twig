@@ -1,0 +1,68 @@
+{#
+/**
+ * @file
+ * Default view template to display all the fields in a row.
+ *
+ * Available variables:
+ * - view: The view in use.
+ * - fields: A list of fields, each one contains:
+ *   - content: The output of the field.
+ *   - raw: The raw data for the field, if it exists. This is NOT output safe.
+ *   - class: The safe class ID to use.
+ *   - handler: The Views field handler controlling this field.
+ *   - inline: Whether or not the field should be inline.
+ *   - wrapper_element: An HTML element for a wrapper.
+ *   - wrapper_attributes: List of attributes for wrapper element.
+ *   - separator: An optional separator that may appear before a field.
+ *   - label: The field's label text.
+ *   - label_element: An HTML element for a label wrapper.
+ *   - label_attributes: List of attributes for label wrapper.
+ *   - label_suffix: Colon after the label.
+ *   - element_type: An HTML element for the field content.
+ *   - element_attributes: List of attributes for HTML element for field content.
+ *   - has_label_colon: A boolean indicating whether to display a colon after
+ *     the label.
+ *   - element_type: An HTML element for the field content.
+ *   - element_attributes: List of attributes for HTML element for field content.
+ * - row: The raw result from the query, with all data it fetched.
+ *
+ * @see template_preprocess_views_view_fields()
+ *
+ * @ingroup themeable
+ */
+#}
+
+{% set product_id = row.order_id %}
+{% set order_item = row.commerce_product_variation_field_data_commerce_order_item_va %}
+ 
+<div class="delivery__sidebar-cart__item__inner d-flex flex-column px-3 position-relative" data-wrapper-order-item-id="{{ order_item }}">
+  <div class="bg-white delivery__sidebar-cart__item__delete-btn position-absolute " data-order-item-id="{{ order_item }}">
+      {% include "delivery:icon" with {
+        icon: 'x',
+        icon_size: 'fs-3',
+        color: 'text-white',
+      } %}
+    </div>
+  <div class="delivery__sidebar-cart__cart-item__row d-flex gap-2 py-2 pe-4">
+    <a href="/products/{{ product_id }}/modal" class="use-ajax delivery__sidebar-cart__item__img p-1">
+      {{ fields.field_images.content }}
+    </a>
+
+    <a href="/products/{{ product_id }}/modal" class="use-ajax mt-1 text-decoration-none flex-grow-1 fw-bold pt-2 delivery__sidebar-art__item__title fs-5 border-bottom border--gradient"> 
+      {{ fields.title.content }}
+    </a> 
+  </div>
+
+  <div class="delivery__sidebar-cart__item__row d-flex justify-content-between align-items-center border-bottom border-white border-opacity-25 pt-1 pb-3 px-2">
+    <div class="delivery__sidebar-cart__item__price fw-bold fs-5">
+      {{  fields.total_price__number.content }}
+    </div>
+
+    <{{ fields.edit_quantity.element_type }}{{ fields.edit_quantity.element_attributes }}>
+      {{  fields.edit_quantity.content }}
+    </{{ fields.edit_quantity.element_type }}>
+  </div>
+ 
+</div>
+
+

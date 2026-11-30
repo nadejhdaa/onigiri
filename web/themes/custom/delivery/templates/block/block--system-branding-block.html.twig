@@ -1,0 +1,23 @@
+{#
+/**
+ * @file
+ * Template for the branding block.
+ */
+#}
+{% embed 'delivery:block' with {
+  html_tag: 'div',
+  attributes: attributes.addClass('delivery__branding-block'),
+} %}
+
+	{% block content %}
+		{% include 'delivery:navbar-brand' with {
+    text: site_name,
+    image_path: site_logo,
+    height: 'auto',
+    path: path('<front>'),
+    alt: elements.content.site_name['#markup'] ~ ' logo' ,
+    navbar_brand_utility_classes: ['delivery__branding__navbar-brand', 'd-flex', 'align-items-center', ],
+  } %}
+	{% endblock %}
+
+{% endembed %}

@@ -1,0 +1,46 @@
+.delivery{
+  &__layout-checkout-form {
+    position: relative;
+  }
+
+  // &__layout-region-checkout-main {
+  //   .checkout-pane,
+  //   fieldset {
+  //     background: linear-gradient(rgba($brand-olive, 0.4) 10%, rgba($brand-olive, 0.0) 100%);
+  //     border: 1px solid $brand-gold;
+  //     color: $brand-sand;
+  //     padding: 10px 15px;
+  //     border-radius: 1rem;
+  //   }
+
+  //   .fieldset-legend {
+  //     font-size: 38px;
+  //     font-family: 'Nunito';
+  //     font-weight: 800;
+  //   }
+  // }
+
+  // &__layout-region-checkout-secondary {
+  //   background: linear-gradient(rgba($brand-olive, 0.4) 10%, rgba($brand-olive, 0.0) 100%);
+  //     border: 1px solid $brand-gold;
+  //     color: $brand-sand;
+  //   position: sticky;
+  //   padding: 20px 30px;
+
+  //   .checkout-pane {
+  //     background: transparent;
+  //   }
+  // }
+
+  // &__layout-region-checkout-footer{
+  //   width: 100%;
+  //   padding: 0;
+
+  //   .form-actions {
+  //     display: flex;
+  //     align-items: center;
+  //     flex-direction: row-reverse;
+  //     justify-content: space-between;
+  //   }
+  // }
+}

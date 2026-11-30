@@ -1,0 +1,84 @@
+{#
+/**
+ * @file
+ *
+ * Default product template.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapper.
+ * - product: The rendered product fields.
+ *   Use 'product' to print them all, or print a subset such as
+ *   'product.title'. Use the following code to exclude the
+ *   printing of a given field:
+ *   @code
+ *   {{ product|without('title') }}
+ *   @endcode
+ * - product_entity: The product entity.
+ * - product_url: The product URL.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ *
+ * @ingroup themeable
+ */
+#}
+<article{{ attributes.addClass('h-100', 'rounded-4', 'overflow-hidden', 'delivery-card__wrapper').setAttribute('data-product-id', product_entity.id) }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  {# {% set link_attr = create_attribute(product.variations[0]['#attributes']) %} #}
+  {% set link_attr = product.variations[0]['#attributes'] ? create_attribute(product.variations[0]['#attributes']) : create_attribute() %}
+
+  {% embed 'delivery:card-impressed' with {
+    equal_height: true,
+    media_image: media_image ? media_image : false,
+    ratio: 'ratio-auto',
+    card_body_class: 'justify-content-between',
+    media_element_classes: ['d-flex', 'justify-content-center', 'align-items-center', 'p-4'],
+    attributes: create_attribute().addClass('delivery-card', 'product-card', 'h-100', 'border'),
+    card_impressed_media_utility_classes: ['delivery-card__media', 'w-auto', 'justify-content-center', 'align-items-center', 'd-flex'],
+    card_body_attributes_additional: ['delivery-card__body', 'justify-content-between', 'px-4', 'pt-1', 'pb-4'],
+    corner_style: 'rounded-3',
+    background_color: 'bg-dark',
+    card_border: true,
+  } %}
+    {% block content %}
+
+
+    <div class="delivery-card__info mb-3">
+      {% if product_entity.field_product_category.value is not empty %}
+        <div class="delivery-card__category text-muted text-uppercase fw-semibold">
+          {{ product_entity.field_product_category.value }}
+        </div>
+      {% endif %}
+      <div class="delivery-card__title mb-3 heading h3 'btn-light', 'btn">
+        {{ product_entity.title.value }}
+      </div>
+      {{ product.body }}
+    </div>
+
+      <div class="d-flex justify-content-between align-items-end">
+        <div class="d-flex flex-column gap-2">
+          {% if weight is not empty %}
+            <div class="text-light fs-5">{{ weight }} г</div>
+          {% endif %}
+
+          {% if price is not empty %}
+            <div class="fw-bold fs-3 font-monospace">{{ price }}</div>
+          {% endif %}
+
+        </div>
+
+        {{  product.variations }}
+        {# {% include 'delivery:link' with {
+          url: product.variations[0]['#url'].toString(),
+          content: product.variations[0]['#title'],
+          attributes: link_attr.addClass('btn', 'btn-sm', 'btn-primary')
+        } %} #}
+      </div>
+
+    {% endblock %}
+  {% endembed %}
+
+</article>

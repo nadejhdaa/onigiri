@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ *
+ * Default product template.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapper.
+ * - product: The rendered product fields.
+ *   Use 'product' to print them all, or print a subset such as
+ *   'product.title'. Use the following code to exclude the
+ *   printing of a given field:
+ *   @code
+ *   {{ product|without('title') }}
+ *   @endcode
+ * - product_entity: The product entity.
+ * - product_url: The product URL.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ *
+ * @ingroup themeable
+ */
+#}
+<article{{ attributes }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  <div class="row">
+    <div class="col col-7">
+      {{ drupal_block('commerce_product_variation_cart') }}
+    </div>
+
+    <div class="col col-5 overflow-scroll">
+      
+      <div class="lh-1 mb-4 display-3 heading">
+        {{  product_entity.label  }}
+      </div>
+      
+      {{ product.body }}
+      {{ product.variations }}
+    </div>
+  </div>
+
+</article>

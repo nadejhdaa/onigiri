@@ -1,0 +1,13 @@
+category_path,title,sku,description,price_rub,weight_g,pieces,currency_code,published,image_path,kbju,attribute_diametr,attribute_dough
+Суши,Суши с лососем,SUSHI-SALMON-1,"Рис, лосось, нори, васаби",180,45,2,RUB,1,170,protein=8;fat=4;carb=18;energy=140,,
+Суши,Суши с тунцом,SUSHI-TUNA-1,"Рис, тунец, нори, васаби",170,45,2,RUB,1,160,protein=9;fat=3;carb=17;energy=135,,
+Суши,Суши с угрём,SUSHI-UNAGI-1,"Рис, угорь, нори, соус унаги, кунжут",220,50,2,RUB,1,80,protein=7;fat=6;carb=19;energy=160,,
+Суши,Суши с креветкой,SUSHI-SHRIMP-1,"Рис, креветка, нори, васаби",190,45,2,RUB,1,114,protein=8;fat=2;carb=18;energy=130,,
+Суши,Суши с тобико,SUSHI-TOBIKO-1,"Рис, икра тобико, нори, майонезный соус",210,45,2,RUB,1,93,protein=6;fat=5;carb=19;energy=150,,
+Суши,Суши с авокадо,SUSHI-AVO-1,"Рис, авокадо, нори, кунжут",150,45,2,RUB,1,90,protein=3;fat=5;carb=20;energy=140,,
+Суши,Суши с огурцом,SUSHI-CUCUMBER-1,"Рис, огурец, нори, кунжут",130,40,2,RUB,1,149,protein=2;fat=1;carb=20;energy=100,,
+Суши,Суши с лососем и сыром,SUSHI-SALMON-CHEESE-1,"Рис, лосось, сливочный сыр, нори",230,50,2,RUB,1,176,protein=9;fat=7;carb=18;energy=175,,
+Суши,Суши с копчёным лососем,SUSHI-SMOKED-SALMON-1,"Рис, копчёный лосось, нори, кунжут",210,45,2,RUB,1,145,protein=9;fat=5;carb=17;energy=150,,
+Суши,Суши с гребешком,SUSHI-SCALLOP-1,"Рис, гребешок, нори, васаби",250,45,2,RUB,1,110,protein=9;fat=3;carb=17;energy=135,,
+Суши,Суши с тунцом спайси,SUSHI-SPICY-TUNA-1,"Рис, тунец, острый соус, нори, кунжут",200,45,2,RUB,1,112,protein=9;fat=4;carb=18;energy=145,,
+Суши,Суши с угрём и авокадо,SUSHI-UNAGI-AVO-1,"Рис, угорь, авокадо, нори, соус унаги",240,50,2,RUB,1,30,protein=7;fat=8;carb=20;energy=180,,

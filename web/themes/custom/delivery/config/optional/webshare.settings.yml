@@ -1,0 +1,43 @@
+icon_map:
+  linkedin:
+    pack: 'delivery_social'
+    icon: 'linkedin'
+  facebook_share:
+    pack: 'delivery_social'
+    icon: 'facebook'
+  x:
+    pack: 'delivery_social'
+    icon: 'x'
+  whatsapp:
+    pack: 'delivery_social'
+    icon: 'whatsapp'
+  copy:
+    pack: 'delivery_social'
+    icon: 'clipboard'
+  email:
+    pack: 'delivery_social'
+    icon: 'email'
+  telegram:
+    pack: 'delivery_social'
+    icon: 'telegram'
+  reddit:
+    pack: 'delivery_social'
+    icon: 'reddit'
+  pinterest:
+    pack: 'delivery_social'
+    icon: 'pinterest'
+  threads:
+    pack: 'delivery_social'
+    icon: 'threads'
+  bluesky:
+    pack: 'delivery_social'
+    icon: 'bluesky'
+  tumblr:
+    pack: 'delivery_social'
+    icon: 'tumblr'
+  mastodon:
+    pack: 'delivery_social'
+    icon: 'mastodon'
+native_share_icon:
+  pack: 'delivery_social'
+  icon: 'share-fill'

@@ -1,0 +1,7 @@
+name: Delivery Geo
+type: module
+description: 'Определение города доставки по IP и геолокации браузера через DaData.'
+package: Delivery
+core_version_requirement: ^11
+dependencies:
+  - drupal:block

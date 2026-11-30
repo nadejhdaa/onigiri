@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * delivery's implementation to display a view of unformatted rows.
+ *
+ * Available variables:
+ * - title: The title of this group of rows. May be empty.
+ * - rows: A list of the view's row items.
+ *   - attributes: The row's HTML attributes.
+ *   - content: The row's content.
+ * - view: The view object.
+ * - default_row_class: A flag indicating whether default classes should be
+ *   used on rows.
+ *
+ * @see template_preprocess_views_view_unformatted()
+ *
+ * @ingroup themeable
+ */
+#}
+
+{% set items = [] %}
+
+{% for row in rows %}
+  {% set items = items|merge([row.content]) %}
+{% endfor %} 
+ 
+{% include "delivery:heroslider" with { 
+  items: items, 
+  controls: true, 
+  indicators: true,
+  wrap: true,
+  controls_indicators_position: 'overlay',
+  touch: true,
+  attributes: create_attribute().addClass('mt-4', 'rounded-5', 'overflow-hidden', 'border', 'border-secondary'),
+  controls_attributes: create_attribute().addClass(
+    'delivery__heroslider__controls', 
+    'flex-column', 
+    'align-items-center', 
+    'mb-0', 
+    'py-0',
+    'position-absolute'
+    ),
+  indicators_attributes: create_attribute().addClass('delivery__heroslider__indicators', 'w-100'),
+  heroslider_controls_utility_classes: ['w-100 position-absolute d-flex justify-content-between px-3 bottom-50']
+
+} %}

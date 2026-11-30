@@ -1,0 +1,7 @@
+geo:
+  js:
+    js/delivery-geo.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+    - core/drupalSettings

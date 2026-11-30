@@ -1,0 +1,10 @@
+name: 'custom_product_commerce_utility'
+type: module
+description: 'Functions for product attributes'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - commerce:commerce_product
+  - commerce_cart:commerce_cart
+  - commerce_order:commerce_order
+  - commerce_price:commerce_price

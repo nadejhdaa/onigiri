@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Page user register.
+ */
+#}
+
+{% include 'delivery:page-user-register' with {
+  without_blocks: [
+    'delivery_local_tasks',
+    'delivery_breadcrumbs',
+    'delivery_local_actions',
+    'delivery_page_title'
+  ]
+} %}

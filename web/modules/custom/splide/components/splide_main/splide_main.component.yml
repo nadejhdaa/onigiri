@@ -1,0 +1,25 @@
+'$schema': 'https://git.drupalcode.org/project/drupal/-/raw/10.1.x/core/modules/sdc/src/metadata.schema.json'
+name: Splide main
+status: stable
+libraryOverrides:
+  dependencies:
+    - splide/splide
+props:
+  type: object
+  properties:
+    id:
+      type: string
+      title: unique id for slider
+    data:
+      type: array
+      title: data attributes
+      # @todo Add examples here.
+      examples: []
+    extra_classes:
+      type: array
+      title: extra_classes
+      # @todo Add examples here.
+      examples: []
+slots:
+  items:
+    title: Slider items

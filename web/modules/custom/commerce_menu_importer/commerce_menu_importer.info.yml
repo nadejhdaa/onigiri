@@ -1,0 +1,11 @@
+name: Commerce Menu Importer
+type: module
+description: 'Imports Drupal Commerce products and variations from a CSV file.'
+package: Custom
+core_version_requirement: ^10 || ^11
+dependencies:
+  - commerce:commerce
+  - commerce:commerce_product
+  - commerce:commerce_price
+  - drupal:taxonomy
+  - drupal:media

@@ -1,0 +1,25 @@
+.delivery {
+  &__footer {
+    background-color: $brand-black;
+    color: $sand-100;  
+
+    .field--name-field-phones {
+      a {
+        color: $brand-gold;
+      }
+    }
+
+    a {
+      color: $sand-100;
+
+      &:hover {
+        color: $brand-gold;
+      }
+    }
+
+    &__bottom {
+     color: $sand-600;
+    }
+  }
+
+}

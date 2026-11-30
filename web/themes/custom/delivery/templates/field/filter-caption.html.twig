@@ -1,0 +1,11 @@
+{#
+/**
+ * @file
+ * Template for a Figure.
+ */
+#}
+{% include 'delivery:figure' with {
+  image: node,
+  caption: caption,
+  figure_utility_classes: classes|split(' '),
+} %}

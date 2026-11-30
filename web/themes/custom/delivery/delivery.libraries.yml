@@ -1,0 +1,273 @@
+framework:
+  dependencies:
+    - core/components.delivery--root
+    - delivery/bootstrap-styles
+    - delivery/bootstrap-scripts
+    - delivery/global-styles
+    - delivery/global-scripts
+    - delivery/bootstrap-icons
+    # - delivery/fontawesome  ## Uncomment to use the fontawesome library.
+
+# Bootstrap 5 global styles library.
+bootstrap-styles:
+  css:
+    base:
+      css/base/bootstrap.base.css: {}
+
+# Bootstrap 5 global scripts library.
+bootstrap-scripts:
+  dependencies:
+    - delivery/bs-base-component-script
+    # - delivery/bs-alert-script
+    # - delivery/bs-button-script
+    - delivery/bs-carousel-script
+    # Needed for Bootstrap Accordion (Accordion is powered by Collapse).
+    - delivery/bs-collapse-script
+    # - delivery/bs-dropdown-script
+    - delivery/bs-modal-script
+    - delivery/bs-offcanvas-script
+    - delivery/bs-popover-script
+    - delivery/bs-scrollspy-script
+    - delivery/bs-tab-script
+    - delivery/bs-toast-script
+    - delivery/bs-tooltip-script
+    # - content_moderation/content_moderation
+
+# Popperjs core.
+popper-script:
+  js:
+    js/popperjs/popper.js: {}
+
+# Bootstrap Base component script.
+bs-base-component-script:
+  dependencies:
+    - core/drupalSettings
+    - core/drupal
+    - core/drupal.ajax
+    - core/jquery
+    - core/once
+    - delivery/popper-script
+    - delivery/delivery-sidebar
+  js:
+    js/bootstrap/util/index.js: {}
+    js/bootstrap/dom/data.js: {}
+    js/bootstrap/dom/event-handler.js: {}
+    js/bootstrap/dom/manipulator.js: {}
+    js/bootstrap/dom/selector-engine.js: {}
+    js/bootstrap/util/config.js: {}
+    js/bootstrap/util/component-functions.js: {}
+    js/bootstrap/util/backdrop.js: {}
+    js/bootstrap/util/focustrap.js: {}
+    js/bootstrap/util/scrollbar.js: {}
+    js/bootstrap/util/swipe.js: {}
+    js/bootstrap/util/sanitizer.js: {}
+    js/bootstrap/util/template-factory.js: {}
+    js/bootstrap/base-component.js: {}
+
+# Bootstrap alert script.
+bs-alert-script:
+  dependencies:
+    - delivery/bs-base-component-script
+  js:
+    js/bootstrap/alert.js: {}
+
+# Bootstrap button script.
+bs-button-script:
+  dependencies:
+    - delivery/bs-base-component-script
+  js:
+    js/bootstrap/button.js: {}
+
+# Bootstrap carousel script.
+bs-carousel-script:
+  dependencies:
+    - delivery/bs-base-component-script
+  js:
+    js/bootstrap/carousel.js: {}
+
+# Bootstrap collapse script.
+bs-collapse-script:
+  dependencies:
+    - delivery/bs-base-component-script
+  js:
+    js/bootstrap/collapse.js: {}
+
+# Bootstrap dropdown script.
+bs-dropdown-script:
+  dependencies:
+    - delivery/bs-base-component-script
+  js:
+    js/bootstrap/dropdown.js: {}
+
+# Bootstrap modal script.
+bs-modal-script:
+  dependencies:
+    - delivery/bs-base-component-script
+  js:
+    js/bootstrap/modal.js: {}
+
+# Bootstrap offcanvas script.
+bs-offcanvas-script:
+  dependencies:
+    - delivery/bs-base-component-script
+  js:
+    js/bootstrap/offcanvas.js: {}
+
+# Bootstrap popover script.
+bs-popover-script:
+  dependencies:
+    - delivery/bs-tooltip-script
+  js:
+    js/bootstrap/popover.js: {}
+
+# Bootstrap scrollspy script.
+bs-scrollspy-script:
+  dependencies:
+    - delivery/bs-base-component-script
+  js:
+    js/bootstrap/scrollspy.js: {}
+
+# Bootstrap tab script.
+bs-tab-script:
+  dependencies:
+    - delivery/bs-base-component-script
+  js:
+    js/bootstrap/tab.js: {}
+
+# Bootstrap toast script.
+bs-toast-script:
+  dependencies:
+    - delivery/bs-base-component-script
+  js:
+    js/bootstrap/toast.js: {}
+
+# Bootstrap tooltip script.
+bs-tooltip-script:
+  dependencies:
+    - delivery/bs-base-component-script
+  js:
+    js/bootstrap/tooltip.js: {}
+
+# delivery global styles library.
+global-styles:
+  css:
+    base:
+      css/base/delivery.base.css: {}
+    layout:
+      css/layout/edge2edge.layout.css: {}
+      css/layout/equal-height.layout.css: {}
+      css/layout/print.layout.css: { media: print }
+    theme:
+      fonts/inter/css/inter.css: {}
+      fonts/nunito/css/nunito.css: {}
+
+# delivery global scripts library.
+global-scripts:
+  js:
+    js/scripts.js: {}
+  dependencies:
+    - core/drupalSettings
+    - core/drupal
+    - core/drupal.ajax
+    - core/jquery
+    - core/once
+
+# Sticky header styles + behavior. Attached from delivery.theme only when
+# the "Sticky header" theme setting is enabled, so it never loads otherwise.
+sticky-header:
+  css:
+    theme:
+      css/theme/sticky-header.theme.css: {}
+  js:
+    js/sticky-header.js: {}
+  dependencies:
+    - core/drupal
+    - core/once
+
+framework-rtl:
+  dependencies:
+    - delivery/bootstrap-styles-rtl
+    - delivery/bootstrap-scripts
+    - delivery/global-styles-rtl
+    - delivery/global-scripts
+    - delivery/bootstrap-icons
+    # - delivery/fontawesome ## Uncomment to use the fontawesome library.
+
+# Bootstrap 5 global RTL styles library.
+bootstrap-styles-rtl:
+  css:
+    base:
+      css/base/bootstrap-rtl.base.css: {}
+
+# delivery global RTL styles library.
+global-styles-rtl:
+  css:
+    base:
+      css/base/delivery-rtl.base.css: {}
+    theme:
+      fonts/droid/arabic/kufi/css/droidarabickufi.css: {}
+
+# delivery content moderation status theme.
+# content_moderation:
+#   css:
+#     theme:
+#       css/theme/content-moderation.theme.css: {}
+
+# Font Awesome free icons.
+fontawesome:
+  css:
+    theme:
+      fonts/fontawesome-free/css/all.min.css: { minified: true }
+
+# Bootstrap free icons.
+bootstrap-icons:
+  css:
+    theme:
+      fonts/bootstrap-icons/font/bootstrap-icons.min.css: { minified: true }
+
+# Behaviors for local video scripts in the heroslider component.
+local-video-slider:
+  js:
+    components/organisms/heroslider/js/video.heroslider.local.js: {}
+
+# Behaviors for Youtube video scripts in the heroslider component.
+youtube-video-slider:
+  js:
+    components/organisms/heroslider/js/video.heroslider.youtube.js: { weight: -1 }
+
+# Behaviors for vimeo embeded videos scripts in the heroslider component.
+vimeo-video-slider:
+  js:
+    components/organisms/heroslider/js/video.heroslider.vimeo.js: { weight: -1 }
+
+# Oembed frame for Youtube video behaviors in the heroslider component.
+oembed-frame-video-youtube:
+  js:
+    components/organisms/heroslider/js/oembed-frame.heroslider.youtube.js: {}
+
+# Oembed frame for Vimeo video behaviors in the heroslider component.
+oembed-frame-video-vimeo:
+  js:
+    components/organisms/heroslider/js/oembed-frame.heroslider.vimeo.js: {}
+
+# Ckeditor 5 styles.
+ckeditor5-root:
+  dependencies:
+    - core/components.delivery--root
+
+# Ckeditor 5 styles.
+ckeditor5-styles:
+  dependencies:
+    - core/components.delivery--alert
+    - core/components.delivery--callout
+
+# Accordion behavior script (ensures Bootstrap Collapse works inside Drupal Canvas/SDC renders).
+accordion-scripts:
+  dependencies:
+    - delivery/bs-collapse-script
+  js:
+    js/components/accordion-init.js: {}
+
+delivery-sidebar:
+  js:
+    js/components/delivery-sidebar.js: {}

@@ -1,0 +1,30 @@
+@import "../../defaults";   // Global component defaults.
+
+.nav {
+  --bs-nav-link-font-size: 1rem;
+  font-family: Nunito;
+
+  &--footer {
+    .nav-link {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+  &--main-header {
+    .nav-link {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+
+  &--main-header {
+    .btn-group {
+      color: $white;
+      font-weight: 800;
+      cursor: pointer;
+    }
+  }
+
+  
+}

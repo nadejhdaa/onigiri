@@ -1,0 +1,8 @@
+services:
+  delivery_geo.locator:
+    class: Drupal\delivery_geo\GeoLocator
+    arguments: ['@http_client', '@request_stack', '@session', '@cache.default', '@logger.factory']
+
+  delivery_geo.example:
+    class: Drupal\delivery_geo\Example
+    arguments: ['@session', '@http_client', '@request_stack', '@cache.default', '@logger.factory']

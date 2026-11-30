@@ -1,0 +1,179 @@
+@import "../../defaults";
+
+.btn {
+  font-family: $font-family-monospace;
+  font-weight: 800;
+
+  .bi {
+    margin-top: 0;
+  }
+
+  &.btn-close {
+    width: 36px !important;
+    height: 36px !important;
+    opacity: 1;
+    border-radius: 50%;
+    background: $white !important;
+    overflow: hidden;
+
+    &.btn-sm {
+      width: 1.25rem !important;
+      height: 1.25rem !important;
+      padding: .125rem !important;
+      margin: .75rem !important; 
+    }
+
+    .ui-button-icon {
+      transform: none !important;
+      background-image: url("data:image/svg+xml,%3C%3Fxml version=%271.0%27 %3F%3E%3Csvg data-name=%27Layer 2%27 id=%27bcc87848-35d3-4b8c-bef5-f50bbd1dee72%27 viewBox=%270 0 38 38%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Crect height=%272.5%27 rx=%271.25%27 transform=%27translate%2819 45.87%29 rotate%28-135%29%27 width=%2715.435%27 x=%2711.282%27 y=%2717.75%27/%3E%3Crect height=%272.5%27 rx=%271.25%27 transform=%27translate%28-7.87 19%29 rotate%28-45%29%27 width=%2715.435%27 x=%2711.282%27 y=%2717.75%27/%3E%3C/svg%3E") !important;
+      mask-image: initial;
+      transform: none !important;
+      display: block;
+      overflow: hidden;
+      text-indent: -6249.9375rem;
+      background-repeat: no-repeat;
+      background-position: center;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      top: 0;
+      left: 0;
+      border: none;
+    }
+
+    &:focus, &:active:focus, &.active:focus, &:hover{
+      outline:none;
+      box-shadow:none;
+      border: none;
+    }
+  }
+
+  &.btn-md {
+    /* Medium (default) — 16px text with 16px vertical and 32px horizontal
+       padding. */
+    --bs-btn-padding-y: .75rem;
+    --bs-btn-padding-x: 2rem;
+    --bs-btn-font-size: 1rem;
+  }
+
+  &.btn-lg {
+    /* Large */
+    --bs-btn-padding-y: .75rem;
+    --bs-btn-padding-x: 1.875rem;
+    --bs-btn-font-size: 1.125rem;
+    --bs-btn-border-radius: 3rem;
+  }
+
+  &.btn-sm {
+    /* Small */
+    --bs-btn-padding-y: .5rem;
+    --bs-btn-padding-x: 0.9375rem;
+    --bs-btn-font-size: 1rem; 
+    --bs-btn-border-radius: 2rem;
+  }
+
+  &.btn-xs {
+    /* Extrasmall */
+    --bs-btn-padding-y: 5px;
+    --bs-btn-padding-x: 10px;
+    --bs-btn-font-size: .75rem;
+    --bs-btn-font-weight: 400; 
+  }
+
+  &-light {
+    @include button-variant(
+      $brand-cream-tint-900,
+      $brand-cream-tint-900,
+      $color: $brand-cream-800,
+      $hover-color: $brand-cream-300,
+      $hover-background: $brand-cream-tint-700,
+      $hover-border: $brand-cream-tint-100,
+      $active-background: $brand-cream-tint-100,
+      $active-border: $brand-cream-tint-100
+    );
+  }
+
+  &-primary { 
+    @include button-variant(
+      $primary,
+      $primary,
+      $color: #fff,
+    );
+  }
+
+  &-secondary { 
+    @include button-variant(
+      $secondary,
+      $secondary,
+      $color: #fff,
+    );
+  }
+
+  &-tertiary {
+    @include button-variant(
+      $tertiary,
+      $tertiary,
+      $color: #fff,
+    );
+  }
+
+  &-info { 
+    @include button-variant(
+      $brand-gold,
+      $brand-gold,
+      $color: #fff,
+    );
+  }
+
+  &-outline{
+    &-primary {
+      @include button-outline-variant(
+        $color: $primary,
+        $color-hover: $white,
+      );
+    }
+
+    &-secondary {
+      @include button-outline-variant(
+        $color: $secondary,
+        $color-hover: $secondary,
+      );
+    }
+
+    &-tertiary {
+      @include button-outline-variant(
+        $color: $tertiary,
+        $color-hover: $tertiary,
+      );
+    }
+
+    &-light {
+      @include button-variant(
+        $background: transparent, 
+        $border: $sand,
+        $color: $sand-300, 
+        $hover-color: $sand-600,
+        $hover-border: shade-color($sand, $btn-hover-border-shade-amount),
+        $active-border: shade-color($sand, $btn-active-border-shade-amount)
+      );
+    }
+
+    &-info {
+      @include button-variant(
+        $background: transparent, 
+        $border: $brand-gold,
+        $color: $white, 
+        $hover-color: $sand-600,
+        $hover-border: shade-color($brand-gold, $btn-hover-border-shade-amount),
+        $active-border: shade-color($brand-gold, $btn-active-border-shade-amount)
+      );
+    }
+  }
+}
+
+/* Button text drops to 14px on small viewports. */
+@media (max-width: 767.98px) {
+  .btn.btn-md {
+    --bs-btn-font-size: 0.875rem;
+  }
+}

@@ -1,0 +1,366 @@
+// @file
+// delivery — Icon Toggle component.
+//
+// Values flow through `--icon-toggle-*` tokens resolved from Bootstrap 5, so the
+// component follows the active (sub-)theme. Bootstrap's `dropdown-menu` provides
+// the panel box and positioning.
+//
+// Panel styles (`panel` prop):
+// - `popover`: the Bootstrap dropdown panel.
+// - `bar`: one hairline-underlined line with the icon, the field and a close
+//   button. icon-toggle.js measures the region it sits in and marks the root
+//   `is-measured`, `is-panel-start` (opens forward) and `is-bar-inline` (a header
+//   row, where it sits on the trigger's line and becomes a full-width band below
+//   lg). Unmarked, it just drops under the trigger.
+//
+// The header-region placement rule lives here, not in the theme's global base,
+// so SDC only loads it where the component is used.
+
+@import "../../defaults";
+
+.icon-toggle {
+  --icon-toggle-button-size: #{$spacer * 2.5};
+  --icon-toggle-button-color: var(--bs-body-color);
+  --icon-toggle-button-bg: transparent;
+  --icon-toggle-button-bg-hover: var(--bs-secondary-bg);
+  --icon-toggle-button-radius: #{$border-radius-pill};
+  --icon-toggle-focus-ring: #{$focus-ring-width} solid var(--bs-focus-ring-color);
+  --icon-toggle-transition: #{$transition-base};
+  --icon-toggle-panel-bg: var(--bs-body-bg);
+  --icon-toggle-panel-border: var(--bs-border-color);
+  --icon-toggle-panel-radius: #{$border-radius};
+  --icon-toggle-panel-shadow: #{$box-shadow};
+  --icon-toggle-panel-padding: #{$spacer};
+  --icon-toggle-panel-gap: #{$spacer * 0.5};
+  --icon-toggle-panel-width: min(24rem, calc(100vw - #{$spacer * 2}));
+  --icon-toggle-panel-top-gap: #{$spacer * 0.5};
+  --icon-toggle-bar-height: #{$spacer * 2.625};
+  --icon-toggle-bar-max-width: #{$spacer * 45};
+  // Kept clear between the bar and what it grows towards.
+  --icon-toggle-bar-brand-gap: #{$spacer * 2};
+  // Stands in when there is nothing to measure (JS off): max width plus the gap
+  // above, so the cap resolves to the max width and never bites.
+  --icon-toggle-bar-unmeasured-available: #{$spacer * 47};
+  --icon-toggle-bar-padding-inline: #{$spacer};
+  --icon-toggle-bar-gap: #{$spacer * 0.5};
+  --icon-toggle-bar-page-padding: #{$spacer};
+  --icon-toggle-bar-font-size: #{$spacer * 0.875};
+  --icon-toggle-bar-subtle-color: var(--bs-secondary-color);
+  // Sharing the header's icon line below lg: the hamburger's box (Bootstrap
+  // sizes it at 1.5em of the toggler font size), the gap between the two icons,
+  // and half their size difference, to line the glyphs up on one centre.
+  --icon-toggle-header-toggler-size: #{$navbar-toggler-font-size * 1.5};
+  --icon-toggle-header-icon-gap: #{$spacer * 1.5};
+  --icon-toggle-header-icon-offset: #{($spacer * 2.5 - $navbar-toggler-font-size * 1.5) * 0.5};
+
+  position: relative;
+  display: inline-flex;
+
+  &__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-toggle-button-size);
+    height: var(--icon-toggle-button-size);
+    margin: 0;
+    padding: 0;
+    color: var(--icon-toggle-button-color);
+    border: 0;
+    border-radius: var(--icon-toggle-button-radius);
+    background: var(--icon-toggle-button-bg);
+    transition: var(--icon-toggle-transition);
+    // Colors only. Bootstrap's token covers `all`, which would animate
+    // `visibility` and keep the revealed trigger unable to take focus for its duration.
+    transition-property: background-color, color;
+    cursor: pointer;
+    appearance: none;
+
+    &:hover,
+    &:focus {
+      background: var(--icon-toggle-button-bg-hover);
+    }
+
+    &:focus-visible {
+      outline: var(--icon-toggle-focus-ring);
+      outline-offset: #{$spacer * 0.125};
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    line-height: 1;
+  }
+
+  // Bootstrap's Dropdown toggles `show`; the panel's own box comes from
+  // `dropdown-menu`. Position and visibility are restated here so the component
+  // does not depend on the theme's Bootstrap CSS subset or its cascade order.
+  &__panel {
+    position: absolute;
+    top: calc(100% + var(--icon-toggle-panel-top-gap));
+    z-index: $zindex-dropdown;
+    display: none;
+    width: var(--icon-toggle-panel-width);
+
+    &.show {
+      display: block;
+    }
+  }
+
+  // `placement` is the preference; icon-toggle.js flips it when the other side
+  // has more room.
+  &.is-panel-start &__panel {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+  }
+
+  // Collision fallback: icon-toggle.js measures the panel against the
+  // viewport on open and adds this modifier when the configured side
+  // (`--end`/`--start`) would overflow — e.g. an `--end` panel opening
+  // leftward off-screen because the button sits near the viewport's start
+  // edge in a content area rather than a header. Swaps to the other
+  // logical side so the panel stays on-screen regardless of where the
+  // component is dropped.
+  &--end.icon-toggle--flip &__panel {
+    inset-inline-end: auto;
+    inset-inline-start: 0;
+  }
+
+  &--start.icon-toggle--flip &__panel {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+
+  &__panel-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--icon-toggle-panel-gap);
+  }
+}
+
+// Inline bar panel.
+.icon-toggle--panel-bar {
+  // The bar has its own close button, so the trigger steps aside. `visibility`
+  // keeps its space so the row does not reflow.
+  &.icon-toggle--open .icon-toggle__button {
+    visibility: hidden;
+  }
+
+  .icon-toggle__panel {
+    top: calc(100% + var(--icon-toggle-panel-top-gap));
+    width: var(--icon-toggle-bar-max-width);
+    max-width: calc(
+      var(
+          --icon-toggle-bar-available,
+          var(--icon-toggle-bar-unmeasured-available)
+        ) - var(--icon-toggle-bar-brand-gap)
+    );
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    // Opaque: across a header row the bar covers the menu.
+    background: var(--icon-toggle-panel-bg);
+    box-shadow: none;
+  }
+
+  // A header row is the only line the bar may sit on.
+  &.is-bar-inline .icon-toggle__panel {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  // Nothing measurable (bare canvas, or JS off): drop under the trigger.
+  &:not(.is-measured) .icon-toggle__panel {
+    inset-inline-start: 0;
+    inset-inline-end: auto;
+    max-width: var(
+      --icon-toggle-bar-canvas-width,
+      var(--icon-toggle-bar-unmeasured-available)
+    );
+  }
+
+  .icon-toggle__panel-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--icon-toggle-bar-gap);
+    height: var(--icon-toggle-bar-height);
+    padding-inline-start: var(--icon-toggle-bar-padding-inline);
+    overflow: hidden;
+    border-block-end: $border-width solid var(--icon-toggle-panel-border);
+  }
+
+  .icon-toggle__panel-icon {
+    flex: 0 0 auto;
+    color: var(--icon-toggle-button-color);
+    line-height: 1;
+  }
+
+  .icon-toggle__close {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-toggle-button-size);
+    height: var(--icon-toggle-button-size);
+    margin: 0;
+    padding: 0;
+    color: var(--icon-toggle-button-color);
+    border: 0;
+    border-radius: var(--icon-toggle-button-radius);
+    background: var(--icon-toggle-button-bg);
+    transition: var(--icon-toggle-transition);
+    transition-property: background-color, color;
+    cursor: pointer;
+    appearance: none;
+
+    &:hover,
+    &:focus {
+      background: var(--icon-toggle-button-bg-hover);
+    }
+
+    &:focus-visible {
+      outline: var(--icon-toggle-focus-ring);
+      outline-offset: #{$spacer * 0.125};
+    }
+  }
+
+  // Flatten the block/form chrome the search block brings so the field sits on
+  // the bar's line instead of stacking its own label, borders and button.
+  .icon-toggle__panel-inner {
+    .block,
+    .block__content,
+    form,
+    .form-item,
+    .js-form-item {
+      flex: 1 1 auto;
+      min-width: 0;
+      margin: 0;
+    }
+
+    form {
+      display: flex;
+      align-items: center;
+      gap: var(--icon-toggle-bar-gap);
+    }
+
+    .form-control {
+      height: auto;
+      min-height: 0;
+      padding: 0;
+      font-size: var(--icon-toggle-bar-font-size);
+      line-height: $line-height-base;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      box-shadow: none;
+
+      &::placeholder {
+        color: var(--icon-toggle-bar-subtle-color);
+        opacity: 1;
+      }
+
+      &:focus {
+        outline: 0;
+        box-shadow: none;
+      }
+
+      // Keep the bar's background when the browser fills the field from its saved entries.
+      &:autofill,
+      &:-webkit-autofill {
+        box-shadow: inset 0 0 0 ($spacer * 100) var(--icon-toggle-panel-bg);
+        -webkit-text-fill-color: var(--bs-body-color);
+      }
+    }
+
+    // Enter submits; the button is only removed visually.
+    .form-actions {
+      position: absolute;
+      width: $border-width;
+      height: $border-width;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+// From lg up the theme dresses every header dropdown panel as a floating card
+// (`border-radius`, `box-shadow`, vertical padding). The bar is not a card: it
+// is a flat band across the header row, so it clears that chrome again. The
+// component's own `.icon-toggle--panel-bar .icon-toggle__panel` already asks
+// for this, but at (0,2,0) it is outweighed by the theme's
+// `.page > header[role="banner"] .dropdown-menu` at (0,3,1). Restate it here,
+// above both. Scoped to `up(lg)` on purpose: below lg the theme already flattens
+// the panel itself, and the bar's own padding is measured band geometry that
+// must not be zeroed.
+@include media-breakpoint-up(lg) {
+  .page > header[role="banner"] .icon-toggle--panel-bar.is-bar-inline .icon-toggle__panel {
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+// Below lg the bar leaves the header row and becomes a full-width band directly
+// under it. `position: fixed` + the measured band geometry keeps it aligned to
+// the header without a `100vw` breakout (which would ignore the admin toolbar
+// offset and the scrollbar). `top`/`left` are physical on purpose: they consume
+// physically measured viewport coordinates, which stay correct in RTL.
+@include media-breakpoint-down(lg) {
+  /* rtl:ignore */
+  .icon-toggle--panel-bar.is-bar-inline .icon-toggle__panel {
+    position: fixed;
+    top: var(--icon-toggle-bar-top);
+    left: var(--icon-toggle-bar-left);
+    width: var(--icon-toggle-bar-width);
+    max-width: none;
+    padding: var(--icon-toggle-bar-page-padding);
+    transform: none;
+    background: var(--icon-toggle-panel-bg);
+  }
+
+  // The theme reveals collapsed navbar dropdowns inline below lg. This panel is
+  // a real disclosure, so it keeps Bootstrap's show/hide and its own box.
+  .page > header[role="banner"] .icon-toggle .icon-toggle__panel {
+    position: absolute;
+    display: none;
+    margin: 0;
+
+    &.show {
+      display: block;
+    }
+  }
+
+  .page > header[role="banner"] .icon-toggle--panel-popover .icon-toggle__panel {
+    padding: var(--bs-dropdown-padding-y, #{$spacer * 0.5}) 0;
+    border: $border-width solid var(--icon-toggle-panel-border);
+    border-radius: var(--icon-toggle-panel-radius);
+    background: var(--icon-toggle-panel-bg);
+    box-shadow: var(--icon-toggle-panel-shadow);
+  }
+
+  // The bar spans the header band using viewport coordinates, so it needs the
+  // `fixed` positioning set above — which the `position: absolute` reset a few
+  // rules up outweighs on specificity. The theme also flattens header dropdown
+  // panels to `background-color: transparent` below lg, which outweighs the
+  // bar's own opaque background. Restate both here, above either.
+  .page > header[role="banner"] .icon-toggle--panel-bar.is-bar-inline .icon-toggle__panel {
+    position: fixed;
+    background: var(--icon-toggle-panel-bg);
+  }
+
+  // Below lg the header stacks its columns and pins the hamburger to the
+  // brand's line. Join it there instead of taking a row below the logo.
+  .page > header[role="banner"] .icon-toggle {
+    position: absolute;
+    inset-block-start: calc(
+      var(--bs-gutter-y, 0) - var(--icon-toggle-header-icon-offset)
+    );
+    inset-inline-end: calc(
+      var(--bs-gutter-x, 1.5rem) * 0.5 +
+        var(--icon-toggle-header-toggler-size) +
+        var(--icon-toggle-header-icon-gap) -
+        var(--icon-toggle-header-icon-offset)
+    );
+    z-index: 2;
+  }
+}

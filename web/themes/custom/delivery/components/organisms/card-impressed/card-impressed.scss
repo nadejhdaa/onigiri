@@ -1,0 +1,26 @@
+@import "../../defaults"; 
+
+.card-impressed {
+  .stretched-link {
+    z-index: 99;
+  } 
+}
+
+.delivery-card {
+  color: $white; 
+  border: 1px solid $brand-gold;
+  
+  &__wrapper {
+    
+  }
+
+  &__media {
+    min-height: 20rem; 
+    aspect-ratio: 1/1;
+
+    img {
+      width: auto;
+      max-height: 16.25rem;
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * @file
+ * Hooks for the Delivery Geo module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function delivery_geo_theme($existing, $type, $theme, $path): array {
+  return [
+    'delivery_geo_block' => [
+      'variables' => ['city' => NULL],
+      'template' => 'delivery-geo-block',
+    ],
+  ];
+}

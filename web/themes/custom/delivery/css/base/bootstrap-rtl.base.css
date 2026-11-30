@@ -1,0 +1,16 @@
+:root{
+  --brand-forest:#1B2413;
+  --brand-olive:#29331D;
+  --brand-cream:#fdf2e8;
+  --brand-sand:#f9e7d4;
+  --brand-terracotta:#D86228;
+  --brand-gold:#7B702E;
+  --brand-muted:#B7A58E;
+  --brand-black:#0D0F04;
+}
+
+[dir=rtl]:root, [dir=rtl][data-bs-theme=light], [dir=rtl][data-bs-theme=dark]{
+  --bs-font-sans-serif:"Droid Arabic Kufi", sans-serif;
+}
+
+/*# sourceMappingURL=bootstrap-rtl.base.css.map*/

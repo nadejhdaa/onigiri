@@ -1,0 +1,16 @@
+@import "../../defaults";
+
+.form-item {
+  label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .form-select {
+    background-color: $brand-sand;
+  }
+
+  .form-control {
+    background-color: $brand-sand;
+  }
+}

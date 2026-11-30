@@ -1,0 +1,5 @@
+.border {
+  &-secondary {
+    border-color: rgba(var(--bs-secondary-rgb), var(--bs-border-opacity)) !important;
+  }
+}

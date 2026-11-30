@@ -1,0 +1,76 @@
+{/* button.mdx */}
+
+import { Title, Subtitle, Meta, Description, Primary, Stories, Controls, Source } from '@storybook/addon-docs/blocks';
+import * as comStories from './button.stories.json';
+import templateSource from './button.twig?raw';
+
+<Meta of={comStories} name="Docs"/>
+
+<Title />
+<Subtitle />
+<Description />
+
+> ### [Bootstrap Documentation on Buttons](https://getbootstrap.com/docs/5.3/components/buttons/)
+> * [Button tags](https://getbootstrap.com/docs/5.3/components/buttons/#button-tags)
+> * [Outline buttons](https://getbootstrap.com/docs/5.3/components/buttons/#outline-buttons)
+> * [Sizes](https://getbootstrap.com/docs/5.3/components/buttons/#sizes)
+
+<Primary />
+
+## Properties
+<Controls />
+
+<Stories of={comStories} />
+
+## Attributes
+* N/A
+
+## Slots
+* N/A
+
+## Examples
+
+### Example #1: Link button (opens in a new tab)
+```
+{% include "delivery:button" with {
+  variant: 'btn-primary',
+  outline: true,
+  size: 'btn',
+  label: 'Visit site',
+  href: 'https://example.com',
+  target: 'blank',
+  icon: 'box-arrow-up-right',
+  icon_first: false,
+  alignment: 'inline',
+  full_width: false,
+  radius: 'rounded'
+} %}
+```
+
+### Example #2: Large button with icon first
+```
+{% include "delivery:button" with {
+  variant: 'btn-dark',
+  size: 'btn-lg',
+  label: 'Download',
+  icon: 'download',
+  icon_first: true,
+  full_width: false,
+  radius: 'rounded-pill'
+} %}
+```
+
+### Example #3: Full width button
+```
+{% include "delivery:button" with {
+  variant: 'btn-primary',
+  size: 'btn-md',
+  label: 'Submit',
+  full_width: true,
+  radius: 'rounded'
+} %}
+```
+
+## Source code
+[//]: # (Twig Template source code)
+<Source code={templateSource} />

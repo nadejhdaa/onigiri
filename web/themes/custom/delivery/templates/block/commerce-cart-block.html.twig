@@ -1,0 +1,78 @@
+{#
+/**
+ * @file
+ * Theme implementation of shopping card block.
+ *
+ * Available variables
+ * - attributes: block attributes, eg classes, ids etc.
+ * - url: url of shopping cart page.
+ * - icon: icon of shopping cart.
+ * - count: number of items in the cart.
+ * - count_text: text indicating number of items in the cart: 'X items'.
+ * - content: rendered view of shopping carts.
+ * - links: array of links to card page.
+ * - dropdown: flag indicating whether content should be rendered and displayed in dropdown div.
+ *
+ * @ingroup themeable
+ */
+#}
+{# <div{{ attributes }}>
+  <div class="delivery__commerce-cart__summary">
+
+    {% include "delivery:button" with {
+      variant: 'btn-primary',
+      size: 'btn-sm', 
+      icon: 'cart3',
+      icon_first: true,
+      full_width: false,
+      radius: 'rounded-pill',
+      label: total_price,
+      href: url,
+      classes: ['delivery__commerce-cart__expand', 'd-flex', 'align-items-center', 'gap-2', 'cart-block--link__expand'],
+      alignment: 'center'
+    } %}
+  </div>
+
+  {% if content %}
+  <div class="cart-block--contents">
+    <div class="cart-block--contents__inner">
+      <div class="cart-block--contents__items">
+        {{ content }}
+      </div>
+      <div class="cart-block--contents__links">
+        {{ links }}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div> #}
+
+<div{{ attributes }}>
+  <div class="cart-block--summary">
+    {% include "delivery:button" with {
+      variant: 'btn-primary',
+      size: 'btn-sm', 
+      icon: 'cart3',
+      icon_first: true,
+      full_width: false,
+      radius: 'rounded-pill',
+      label: total_price|default('Корзина'),
+      href: url,
+      additional_classes: ['cart-block--link__expand--delivery', 'px-4', 'cart-block--summary__total-price'],
+      alignment: 'center',
+      label_attributes: create_attribute().addClass('fw-bold cart-dinamical-total-price')
+    } %}
+  </div>
+  {% if content %}
+    <div class="cart-block--contents cart-block--contents__expanded rounded-3 overflow-hidden shadow-lg end-0">
+      <div class="cart-block--contents__inner py-4 px-4">
+        <div class="cart-block--contents__items">
+          {{ content }}
+        </div>
+        <div class="cart-block--contents__links mt-4 d-flex justify-content-end px-2">
+          {{ links }}
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</div>

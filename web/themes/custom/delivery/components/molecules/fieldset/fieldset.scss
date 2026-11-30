@@ -1,0 +1,9 @@
+@import "../../defaults";
+
+fieldset {
+  background: linear-gradient(rgba($brand-olive, 0.4) 10%, rgba($brand-olive, 0.0) 100%);
+  border: 1px solid $brand-gold;
+  color: $brand-sand;
+  padding: 10px 15px;
+  border-radius: 1rem;
+}

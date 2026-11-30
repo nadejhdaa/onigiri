@@ -1,0 +1,133 @@
+/*!******************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[1].use[3]!./components/molecules/callout/callout.scss ***!
+  \******************************************************************************************************************************************************************************************************************************************************************/
+:root{
+  --brand-forest:#1B2413;
+  --brand-olive:#29331D;
+  --brand-cream:#fdf2e8;
+  --brand-sand:#f9e7d4;
+  --brand-terracotta:#D86228;
+  --brand-gold:#7B702E;
+  --brand-muted:#B7A58E;
+  --brand-black:#0D0F04;
+}
+
+.bs-callout{
+  margin:1.25rem 0;
+  padding:1.25rem;
+  border-left:0.25rem solid var(--bs-gray-300);
+  background-color:var(--bs-gray-100);
+}
+
+[dir="rtl"] .bs-callout{
+  border-right:0.25rem solid var(--bs-gray-300);
+  border-left:none;
+}
+
+.bs-callout:before{
+  display:table;
+  content:" ";
+}
+
+.bs-callout:after{
+  clear:both;
+}
+
+.bs-callout h4{
+  margin-top:0;
+  margin-bottom:0.3125rem;
+}
+
+.bs-callout p:last-child{
+  margin-bottom:0;
+}
+
+.bs-callout code{
+  border-radius:0.1875rem;
+}
+
+.bs-callout + .bs-callout{
+  margin-top:-0.3125rem;
+}
+
+.bs-callout-danger{
+  color:var(--bs-danger-text-emphasis);
+  border-left-color:var(--bs-danger-border-subtle);
+  background-color:var(--bs-danger-bg-subtle);
+}
+
+[dir="rtl"] .bs-callout-danger{
+  border-right-color:var(--bs-danger-border-subtle);
+  border-left-color:currentcolor;
+}
+
+.bs-callout-danger h4{
+  color:var(--bs-danger);
+}
+
+.bs-callout-warning{
+  color:var(--bs-warning-text-emphasis);
+  border-left-color:var(--bs-warning-border-subtle);
+  background-color:var(--bs-warning-bg-subtle);
+}
+
+[dir="rtl"] .bs-callout-warning{
+  border-right-color:var(--bs-warning-border-subtle);
+  border-left-color:currentcolor;
+}
+
+.bs-callout-warning h4{
+  color:var(--bs-warning);
+}
+
+.bs-callout-info{
+  color:var(--bs-info-text-emphasis);
+  border-left-color:var(--bs-info-border-subtle);
+  background-color:var(--bs-info-bg-subtle);
+}
+
+[dir="rtl"] .bs-callout-info{
+  border-right-color:var(--bs-info-border-subtle);
+  border-left-color:currentcolor;
+}
+
+.bs-callout-info h4{
+  color:var(--bs-info);
+}
+
+[dir=rtl] .bs-callout{
+  border-right:0.25rem solid var(--bs-gray-300);
+  border-left:0;
+}
+
+[dir="rtl"] [dir=rtl] .bs-callout{
+  border-right:0;
+  border-left:0.25rem solid var(--bs-gray-300);
+}
+
+[dir=rtl] .bs-callout-danger{
+  border-right-color:var(--bs-danger-border-subtle);
+}
+
+[dir="rtl"] [dir=rtl] .bs-callout-danger{
+  border-right-color:currentcolor;
+  border-left-color:var(--bs-danger-border-subtle);
+}
+
+[dir=rtl] .bs-callout-warning{
+  border-right-color:var(--bs-warning-border-subtle);
+}
+
+[dir="rtl"] [dir=rtl] .bs-callout-warning{
+  border-right-color:currentcolor;
+  border-left-color:var(--bs-warning-border-subtle);
+}
+
+[dir=rtl] .bs-callout-info{
+  border-right-color:var(--bs-info-border-subtle);
+}
+
+[dir="rtl"] [dir=rtl] .bs-callout-info{
+  border-right-color:currentcolor;
+  border-left-color:var(--bs-info-border-subtle);
+}

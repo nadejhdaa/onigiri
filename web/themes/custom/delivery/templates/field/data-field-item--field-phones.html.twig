@@ -1,0 +1,11 @@
+{% set url = 'tel:' ~ item.text['#context'].value  %}
+{% embed 'delivery:link' with { url: url, link_utility_classes: ['fw-bolder', 'text-decoration-none'] } %}
+  {% block content %}
+    {% include "delivery:icon" with {
+      icon: 'phone',
+      icon_size: 'fs-4',
+      color: 'text-info',
+    } %}
+    {{ item.text }}
+  {% endblock %}
+{% endembed %}

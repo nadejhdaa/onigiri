@@ -1,0 +1,33 @@
+name: delivery
+description: ''
+core_version_requirement: ^11
+engine: twig
+type: theme
+'base theme': false
+auto_switch_components: true
+screenshot: screenshot.png
+'alt text': 'Screenshot of delivery, Varbase front-end theme.'
+regions:
+  content: Content
+  header: Header
+  top_left: Top left
+  top_right: Top right
+  header_top_left: Header top left
+  header_top_right: Header top right
+  footer_first: Footer first column
+  footer_second: Footer second column
+  footer_third: Footer third column
+  footer_fourth: Footer fourth column
+  bottom_first: Bottom first
+  bottom_second: Bottom second
+  sidebar_hidden: Sidebar hidden
+libraries:
+  - delivery/framework
+ckeditor_stylesheets: false
+ckeditor5-stylesheets:
+  - css/base/ckeditor5.bootstrap.base.css
+enforce_prop_schemas: false
+version: 1.0.0
+project: delivery
+datestamp: 1793232564
+generator: 'delivery:5.0.8'

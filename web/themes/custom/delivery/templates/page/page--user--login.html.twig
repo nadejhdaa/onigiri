@@ -1,0 +1,15 @@
+{#
+/**
+ * @file
+ * Page user login.
+ */
+#}
+
+{% include 'delivery:page-user-login' with {
+  without_blocks: [
+    'delivery_local_tasks',
+    'delivery_breadcrumbs',
+    'delivery_local_actions',
+    'delivery_page_title'
+  ]
+} %}

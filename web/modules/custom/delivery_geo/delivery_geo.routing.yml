@@ -1,0 +1,8 @@
+delivery_geo.save_location:
+  path: '/delivery-geo/save-location'
+  defaults:
+    _controller: '\Drupal\delivery_geo\Controller\GeoController::saveLocation'
+  requirements:
+    _access: 'TRUE'
+    _csrf_request_header_token: 'TRUE'
+  methods: [POST]

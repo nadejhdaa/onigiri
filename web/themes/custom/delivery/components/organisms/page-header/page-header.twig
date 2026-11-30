@@ -1,0 +1,56 @@
+{#
+/**
+ * @file
+ * delivery Starter Kit implementation for the Page Header component.
+ */
+#}
+
+{# AI guidance:
+ # - Do not alter property descriptions or existing logic unless new
+ #   properties are added.
+ # - Keep the structure: 1) variables, 2) logical variable manipulations,
+ #   3) print the HTML.
+ # - Always handle classes as arrays with `merge` (never string
+ #   concatenation) to avoid duplicate classes and data type conflicts.
+ #}
+
+{# Variables: header regions. #}
+<section class="py-1 delivery__top">
+  <div class="container d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-4">
+      {% if page.top_left %}
+        {{ page.top_left }}
+      {% endif %}
+    </div>
+
+    <div class="d-flex justify-content-end gap-3">
+      {% if page.top_right %}
+        {{ page.top_right }}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="pt-4 pb-5 delivery__top-header">
+  <div class="container d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center gap-4">
+      {% if page.header_top_left %}
+      	{{ page.header_top_left }}
+      {% endif %}
+    </div>
+
+    <div class="d-flex justify-content-end gap-3">
+      {% if page.header_top_right %}
+      	{{ page.header_top_right }}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% if page.header %}
+	<header class="delivery__header" role="banner">
+	  <div class="container justify-content-between d-flex align-items-center py-2">
+	    {{ page.header }}
+		</div>
+	</header>
+{% endif %}
